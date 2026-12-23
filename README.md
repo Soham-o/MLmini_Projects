@@ -1,74 +1,36 @@
-🏠 Project 1: California Housing Price Predictor (hpd.ipynb)
-A linear regression model designed to predict the median house value based on various geographical and demographic features. This project demonstrates how to handle mixed data types (numerical and categorical) within a single processing pipeline.
+# ML Mini Projects
 
-🛠️ Key Technical Features
-Data Handling: Implements a HousingModel class structure for modularity.
+Two small, complete scikit-learn projects. Both datasets are included.
 
-Advanced Preprocessing: Uses ColumnTransformer to apply different transformations to specific subsets of features:
+| Project | Notebook | Model | Test result |
+| :--- | :--- | :--- | :--- |
+| House price prediction | `hpd.ipynb` | Linear regression | RMSE $70,059, R² 0.625 |
+| Spam email detection | `smd.ipynb` | Multinomial naive Bayes | 98.1% accuracy |
 
-Numerical Data: Median imputation for missing values followed by Standard Scaling.
+## House price prediction
 
-Categorical Data: One-Hot Encoding (with handle_unknown='ignore') for the ocean_proximity feature.
+Predicts median house values in California from 20,640 districts. One `ColumnTransformer` pipeline handles both kinds of column: numbers get median imputation and scaling, and `ocean_proximity` is one-hot encoded.
 
-Model: Linear Regression.
+An R² of 0.625 is a baseline. A linear model can't capture how location and income interact, so tree-based models are the natural next step.
 
-📊 Performance
-The model was evaluated on a 20% test split: | Metric | Value | | :--- | :--- | | RMSE | ~$70,059 | | R² Score | 0.6254 |
+## Spam email detection
 
-📧 Project 2: Spam Mail Classifier (smd.ipynb)
-A Natural Language Processing (NLP) classifier capable of distinguishing between "Spam" and "Ham" (legitimate) emails. This project moves beyond simple structured data into text mining and probability-based classification.
+Classifies 33,716 emails. Subject and body are combined, cleaned, stripped of stopwords and stemmed, then vectorised with TF-IDF.
 
-🛠️ Key Technical Features
-Text Cleaning: Custom Regex implementation to remove non-alphabetic characters.
+| | Predicted ham | Predicted spam |
+| :--- | :---: | :---: |
+| **Actual ham** | 3,182 | 127 |
+| **Actual spam** | 0 | 3,435 |
 
-NLP Pipeline:
+It caught every spam email in the test set, but flagged 127 real ones (3.8%). In a real inbox that is the costlier mistake, so raising the decision threshold is the first thing to improve.
 
-Tokenization & Lowercasing.
+## Run it
 
-Stopword Removal: Utilizing NLTK's corpus to remove noise words.
-
-Stemming: Applied PorterStemmer to reduce words to their root form.
-
-Vectorization: transformed text data using TfidfVectorizer (Term Frequency-Inverse Document Frequency).
-
-Model: Multinomial Naive Bayes (MultinomialNB), chosen for its efficiency in high-dimensional text data.
-
-Stratification: Utilized stratified splitting to maintain class balance in the test set.
-
-📊 Performance
-The model achieved high accuracy on the test dataset: | Metric | Value | | :--- | :--- | | Accuracy | 98.12% | | Precision (Class 0) | 1.00 | | Recall (Class 1) | 1.00 |
-
-💻 Installation & Usage
-To run these notebooks locally, ensure you have the required dependencies installed.
-
-1. Clone the Repository
-Bash
-git clone [https://github.com/yourusername/mini-ml-projects.git](https://github.com/Soham-o/MLmini_Projects.git)
+```bash
+git clone https://github.com/Soham-o/MLmini_Projects.git
 cd MLmini_Projects
-2. Install Dependencies
-You can install the necessary libraries using pip:
-
-Bash
-pip install pandas numpy scikit-learn nltk matplotlib
-3. Run the Projects
-Launch Jupyter Notebook to view and run the analysis:
-
-Bash
+pip install -r requirements.txt
 jupyter notebook
-Open hpd.ipynb for the Housing Regression model.
+```
 
-Open smd.ipynb for the Spam Classification model.
-
-📂 Repository Structure
-Plaintext
-├── hpd.ipynb        # Housing Price Prediction (Source Code)
-├── smd.ipynb        # Spam Mail Detection (Source Code)
-├── house.csv        # Dataset for Housing Project (Required)
-├── es_data.csv      # Dataset for Spam Project (Required)
-└── README.md        # Project Documentation
-🚀 Future Improvements
-Housing Model: Experiment with RandomForestRegressor or XGBoost to capture non-linear relationships and improve the R² score.
-
-Spam Model: Implement Deep Learning techniques (LSTM or BERT) to improve context understanding for edge cases where Naive Bayes might fail.
-
-Deployment: Wrap the models in a Flask/FastAPI backend for real-time inference.
+The spam notebook downloads NLTK's stopword list on first run.
